@@ -1,8 +1,8 @@
 # Blender Agent Skills
 
-本仓库收录与 Blender 相关的 Agent Skills（技能）。每条技能是一个独立文件夹，`SKILL.md` 位于各自目录的根下，可单独安装、单独使用。
+本仓库收录Agent Skills（技能）。每条技能是一个独立文件夹，`SKILL.md` 位于各自目录的根下，可单独安装、单独使用。
 
-> 仓库名 `blender-3d-video` 沿用最早那条技能的名字，现在它是本仓库中 `blender-3d-video/` 目录下的技能；仓库本身已改为多条技能并存的结构。
+> 仓库名 `Skills` 仓库为多条技能并存的结构。
 
 ## 技能列表
 
