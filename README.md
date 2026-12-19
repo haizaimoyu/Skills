@@ -1,85 +1,97 @@
-# Blender 3D 建模与视频制作
+# Blender Agent Skills
 
-`blender-3d-video` 是一款中文 Codex 技能。你负责导演，Codex 按你的创意用 Blender 和 Python 搭场景、设计运镜、制作预览，并在你确认画面和预算后分阶段渲染。
+本仓库收录与 Blender 相关的 Agent Skills（技能）。每条技能是一个独立文件夹，`SKILL.md` 位于各自目录的根下，可单独安装、单独使用。
 
-适合产品展示、建筑漫游、历史场景复原和三维动画短片。可以从零开始，也可以接着已有的 `.blend` 工程，只改一个镜头或补渲一段画面。
+> 仓库名 `blender-3d-video` 沿用最早那条技能的名字，现在它是本仓库中 `blender-3d-video/` 目录下的技能；仓库本身已改为多条技能并存的结构。
 
-## 先试一个镜头
+## 技能列表
 
-安装后，在 Codex 中打开一个空的项目文件夹，发送下面这段话。
+| 技能 | 目录 | 作用 | 运行要求 | 授权 |
+| --- | --- | --- | --- | --- |
+| **blender-3d-video** | [`blender-3d-video/`](blender-3d-video/) | 中文 Codex 技能：按导演式流程用 Blender + Python 搭场景、设计运镜、制作预览，并在确认画面和预算后分阶段渲染 | Blender（含内置 Python）；合成编码建议 FFmpeg / ffprobe | 作者 haizaimoyu，见 [blender-3d-video/README.md](blender-3d-video/README.md) |
+| **lizi-pbr-skill** v1.3.0 | [`lizi-pbr-skill/`](lizi-pbr-skill/) | 商业级写实多层 PBR 材质工程：Simple-Prompt Autopilot、自动真实尺度 UV、空间磨损区、6 波段 Cauchy 色散、4 套专精商拍灯位、防 CG lint | Blender 5.2+ LTS + Cycles；脚本用 Blender 自带 Python | 原作者栗子老师，`CC BY-NC-SA 4.0`（免费开源、严禁倒卖），见 [lizi-pbr-skill/LICENSE](lizi-pbr-skill/LICENSE) |
 
-> 请用 $blender-3d-video 做一段 8 秒的陶瓷茶壶展示，横屏 16∶9，24 fps。先给我看茶壶全貌，再缓慢推近壶嘴，让观众看清弧线。只做灰模运镜预览，暂时不用做釉面和正式渲染。
+## 目录结构
 
-先确认拍摄方案。看到预览后，可以按时间码给反馈，例如「第 5 秒推得太快，最后 2 秒停在壶嘴，其他部分保持不变」。这样可以在精修材质之前先确定构图和节奏。
+```text
+.
+├── README.md                 # 本文件：仓库总览与通用安装说明
+├── blender-3d-video/         # 技能一：Blender 3D 建模与视频制作
+│   ├── SKILL.md              # 技能入口（必须直接在这一层）
+│   ├── README.md             # 该技能的详细说明
+│   ├── agents/openai.yaml    # Codex 界面配置
+│   └── references/           # 技术手册
+└── lizi-pbr-skill/           # 技能二：栗子老师的材质 Skill
+    ├── SKILL.md              # 技能入口
+    ├── README.md             # 该技能的详细说明
+    ├── LICENSE               # CC BY-NC-SA 4.0
+    ├── references/           # 5 篇技术手册
+    ├── scripts/              # Blender 材质构建脚本
+    ├── examples/             # material_spec.json 示例
+    └── assets/               # 4 个 HDRI + 25 张微缺陷贴图（约 74 MB）
+```
 
 ## 安装
 
-本仓库包含 Codex 技能说明、界面配置和制作指南。无需在 Blender 的插件管理器中安装。实际制作需要本机能够运行 Blender 及其内置 Python。需要合成、编码和检查视频时，建议准备好 FFmpeg 和 ffprobe。
+安装一条技能的方式都一样：**把该技能文件夹整个放到你的 Agent 技能目录下**，并保证路径是 `<技能目录>/<技能名>/SKILL.md`（`SKILL.md` 必须直接在该文件夹内，不能多套一层）。
 
-### 方法一 · 让 Codex 安装
+常见技能目录：
 
-在 Codex 中发送以下指令。
+- **Codex**：用户级 `~/.agents/skills/<技能名>/`；项目级 `<项目>/.agents/skills/<技能名>/`
+- **WorkBuddy**：用户级 `~/.workbuddy-ai/skills/<技能名>/`；项目级 `<项目>/.workbuddy-ai/skills/<技能名>/`
+
+### 方式一 · 让 Codex 用 `$skill-installer` 安装（需指明子目录）
+
+把 `SKILL.md 位于 main 分支的 lizi-pbr-skill 子目录` 里的 `lizi-pbr-skill` 换成 `blender-3d-video` 就是安装另一条。
 
 ```text
 请用 $skill-installer 从 https://github.com/haizaimoyu/blender-3d-video 安装技能。
-SKILL.md 位于 main 分支的仓库根目录，安装目录请命名为 blender-3d-video。
+SKILL.md 位于 main 分支的 lizi-pbr-skill 子目录，安装目录请命名为 lizi-pbr-skill。
 ```
 
-### 方法二 · 使用 Git 手动安装
+### 方式二 · 用 Git 手动安装
 
-如果已安装 Git，可按系统选择一组命令。以下命令将技能安装到当前用户的技能目录，供多个项目使用。
+只装一条时，克隆后把需要的子目录复制到技能目录即可（下面以 `lizi-pbr-skill` 为例，换名字即装另一条）。
 
 **Windows PowerShell**
 
 ```powershell
 New-Item -ItemType Directory -Force -Path "$HOME/.agents/skills" | Out-Null
-git clone https://github.com/haizaimoyu/blender-3d-video.git "$HOME/.agents/skills/blender-3d-video"
+git clone --depth 1 https://github.com/haizaimoyu/blender-3d-video.git "$HOME/.agents/skills/_skills-repo"
+Move-Item "$HOME/.agents/skills/_skills-repo/lizi-pbr-skill" "$HOME/.agents/skills/lizi-pbr-skill"
+Remove-Item -Recurse -Force "$HOME/.agents/skills/_skills-repo"
 ```
 
 **macOS 或 Linux**
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
-git clone https://github.com/haizaimoyu/blender-3d-video.git "$HOME/.agents/skills/blender-3d-video"
+tmp=$(mktemp -d)
+git clone --depth 1 https://github.com/haizaimoyu/blender-3d-video.git "$tmp/repo"
+cp -R "$tmp/repo/lizi-pbr-skill" "$HOME/.agents/skills/lizi-pbr-skill"
+rm -rf "$tmp"
 ```
 
-只想在一个项目中使用时，可将仓库放在该项目的 `.agents/skills/blender-3d-video/` 下。两种安装方式任选一种即可。
+想一次装多条，克隆整个仓库后把所有需要的子目录复制过去即可，例如：
+
+```bash
+git clone --depth 1 https://github.com/haizaimoyu/blender-3d-video.git /tmp/blender-skills
+cp -R /tmp/blender-skills/blender-3d-video ~/.agents/skills/
+cp -R /tmp/blender-skills/lizi-pbr-skill   ~/.agents/skills/
+```
 
 ### 检查安装
 
-在 Codex CLI 或 IDE 扩展中输入 `$`，查找 `blender-3d-video`。如果没有出现，先重启 Codex。手动安装时，请确认 `SKILL.md` 就在 `blender-3d-video` 目录下，解压后不要多套一层文件夹。详见 [Codex 技能安装与调用说明](https://developers.openai.com/codex/skills/)。
+1. 确认 `<技能目录>/<技能名>/SKILL.md` 存在（在 WorkBuddy 里则是在 `~/.workbuddy-ai/skills/<技能名>/` 下）。
+2. 重开一个 Agent 会话（新技能通常在会话启动时加载），在 Codex 输入 `$` 应能看到 `blender-3d-video`，技能列表里应能看到 `lizi-pbr-skill`。
+3. 手动装完若未出现，先检查目录层级是否多了/少了一层。
 
-## 完整短片怎么做
+## 各技能详细说明
 
-完整制作有五个确认点。只需要某一步时，直接说明交付范围即可。
+- `blender-3d-video`：[blender-3d-video/README.md](blender-3d-video/README.md)（使用示例、五个确认点、更多用法）
+- `lizi-pbr-skill`：[lizi-pbr-skill/README.md](lizi-pbr-skill/README.md)（能力清单、6 阶段工作流、5 种灯位、CLI / MCP 用法）
 
-| 阶段 | 你会看到什么 | 你来决定 |
-| --- | --- | --- |
-| 1. 创作方向 | 主体、风格、镜头顺序、时长与交付规格 | 画面要传达什么，先拍什么 |
-| 2. 运镜定稿 | 完整的低成本动态预览和关键时间码 | 构图、速度、转场与停留时间 |
-| 3. 画面定调 | 代表性远中近景、材质试光和局部细节 | 光线、质感和细节是否达标 |
-| 4. 完整试片 | 实测帧耗时、磁盘需求、预计总时长和费用 | 是否按这份预算渲染完整试片 |
-| 5. 成片定稿 | 可播放的试片、问题时间码和终渲预算 | 直接验收、局部返修，或提高规格终渲 |
+## 授权与署名
 
-制作过程中，技能会引导 Codex 检查相机、外部依赖、可用空间和渲染设备，按版本保留工程与帧序列。中断后先核对已有帧，再补渲缺失或损坏的部分。长时间整片渲染、外传工程和付费提交都需要你明确同意。
-
-## 更多用法
-
-**只检查环境**
-
-> 请用 $blender-3d-video 初始化当前项目。检查 Blender、渲染设备和视频编码工具，用小场景验证保存、重开与渲染。列出实测结果和缺失项，先不要开始正式建模。
-
-**修改已有工程**
-
-> 请用 $blender-3d-video 继续制作 scenes/courtyard.blend。保留原文件和机位，只调整庭院傍晚的光线。给我第 48 帧和第 120 帧的同机位前后对照，先不渲染全片。
-
-**中断后补渲**
-
-> 请用 $blender-3d-video 检查上一版第 1 到 240 帧。列出缺帧、损坏帧和规格不一致的帧，估算补渲时间，等我确认后再执行。
-
-## 仓库文件
-
-- [SKILL.md](SKILL.md) 规定制作流程、导演确认点与质量检查方法。
-- [项目准备与检查](references/project.md) 介绍环境实测、项目组织和自动检查。
-- [分级渲染与交付](references/render.md) 介绍预览、试光、渲染预算、断点恢复和交付。
-- [界面配置](agents/openai.yaml) 定义技能显示名称、简介和默认提示词。
+- **lizi-pbr-skill**：原作者栗子老师（抖音「是栗子老师呀」），官方免费开源仓库 <https://github.com/Dalizi2026/lizi-pbr-skill>，核心代码与文档采用 `CC BY-NC-SA 4.0`，严禁任何形式倒卖；随包的 Poly Haven HDRI 与贴图沿用上游 `CC0 1.0`。本仓库仅作收录与备份，版权归原作者，使用时请保留署名、协议与非商业限制。
+- **blender-3d-video**：作者 haizaimoyu，说明见 [blender-3d-video/README.md](blender-3d-video/README.md)。
