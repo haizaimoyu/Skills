@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 3D 建模与视频制作"
+  short_description: "从三维场景搭建到分级渲染，展示预览并在关键节点请你定方向"
+  default_prompt: "请用 $blender-3d-video 规划并制作一部三维短片，先整理我的创意和参考，再分阶段给我看预览，等我确认后再进行全片渲染。"
