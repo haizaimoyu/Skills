@@ -1,4 +1,4 @@
-# Blender Agent Skills
+# Agent Skills
 
 本仓库收录Agent Skills（技能）。每条技能是一个独立文件夹，`SKILL.md` 位于各自目录的根下，可单独安装、单独使用。
 
