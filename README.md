@@ -1,97 +1,100 @@
-# Agent Skills
+# Agent Skills 合集
 
-本仓库收录Agent Skills（技能）。每条技能是一个独立文件夹，`SKILL.md` 位于各自目录的根下，可单独安装、单独使用。
+本仓库收录多个可独立安装、独立使用的 Agent Skill。每个 Skill 是仓库根目录下的一个子文件夹：
 
-> 仓库名 `Skills` 仓库为多条技能并存的结构。
+- `SKILL.md`：Skill 入口，供 Agent 或插件系统读取；
+- `README.md`：面向使用者的用途、安装、文件结构和使用说明；
+- 脚本、参考文档、示例和素材放在对应 Skill 的子目录中。
 
-## 技能列表
+## Skill 列表
 
-| 技能 | 目录 | 作用 | 运行要求 | 授权 |
+| Skill | 目录 | 用途 | 运行要求 | 授权与署名 |
 | --- | --- | --- | --- | --- |
-| **blender-3d-video** | [`blender-3d-video/`](blender-3d-video/) | 中文 Codex 技能：按导演式流程用 Blender + Python 搭场景、设计运镜、制作预览，并在确认画面和预算后分阶段渲染 | Blender（含内置 Python）；合成编码建议 FFmpeg / ffprobe | 作者 haizaimoyu，见 [blender-3d-video/README.md](blender-3d-video/README.md) |
-| **lizi-pbr-skill** v1.3.0 | [`lizi-pbr-skill/`](lizi-pbr-skill/) | 商业级写实多层 PBR 材质工程：Simple-Prompt Autopilot、自动真实尺度 UV、空间磨损区、6 波段 Cauchy 色散、4 套专精商拍灯位、防 CG lint | Blender 5.2+ LTS + Cycles；脚本用 Blender 自带 Python | 原作者栗子老师，`CC BY-NC-SA 4.0`（免费开源、严禁倒卖），见 [lizi-pbr-skill/LICENSE](lizi-pbr-skill/LICENSE) |
+| **blender-3d-video** | [`blender-3d-video/`](blender-3d-video/) | 按导演式流程用 Blender + Python 搭建三维场景、设计运镜、制作预览，并在确认画面和预算后分阶段渲染 | Blender（含内置 Python）；建议准备 FFmpeg / ffprobe 用于视频合成与检查 | 作者 haizaimoyu，详见 [blender-3d-video/README.md](blender-3d-video/README.md) |
+| **lizi-pbr-skill** v1.3.0 | [`lizi-pbr-skill/`](lizi-pbr-skill/) | 商业级写实多层 PBR 材质工程：真实尺度 UV、空间磨损区、6 波段 Cauchy 色散、专精商拍灯位、自动反 CG 检查 | Blender 5.2+ LTS + Cycles；材质脚本使用 Blender 自带 Python；素材下载脚本使用标准 Python 3.10+ | 原作者栗子老师，`CC BY-NC-SA 4.0`，免费开源、严禁倒卖；详见 [lizi-pbr-skill/LICENSE](lizi-pbr-skill/LICENSE) |
 
 ## 目录结构
 
 ```text
 .
-├── README.md                 # 本文件：仓库总览与通用安装说明
-├── blender-3d-video/         # 技能一：Blender 3D 建模与视频制作
-│   ├── SKILL.md              # 技能入口（必须直接在这一层）
-│   ├── README.md             # 该技能的详细说明
-│   ├── agents/openai.yaml    # Codex 界面配置
-│   └── references/           # 技术手册
-└── lizi-pbr-skill/           # 技能二：栗子老师的材质 Skill
-    ├── SKILL.md              # 技能入口
-    ├── README.md             # 该技能的详细说明
-    ├── LICENSE               # CC BY-NC-SA 4.0
-    ├── references/           # 5 篇技术手册
-    ├── scripts/              # Blender 材质构建脚本
-    ├── examples/             # material_spec.json 示例
-    └── assets/               # 4 个 HDRI + 25 张微缺陷贴图（约 74 MB）
+├── README.md                     # 本文件：合集总览、Skill 列表和通用安装说明
+├── blender-3d-video/             # Skill：Blender 三维建模与视频制作
+│   ├── SKILL.md                  # Skill 入口
+│   ├── README.md                 # 本 Skill 的详细说明
+│   ├── agents/                   # Agent 界面配置
+│   └── references/               # 项目准备、渲染与交付参考文档
+└── lizi-pbr-skill/               # Skill：写实 PBR 材质制作
+    ├── SKILL.md                  # Skill 入口
+    ├── README.md                 # 本 Skill 的详细说明
+    ├── LICENSE                   # CC BY-NC-SA 4.0 与上游 CC0 素材说明
+    ├── assets/                   # HDRI、微缺陷贴图和按需缓存目录
+    ├── examples/                 # material_spec.json 示例
+    ├── references/               # Cycles、光学、着色模式、材质配方与磨损参考
+    └── scripts/                  # 场景审计、灯光棚、材质构建、检查与素材下载脚本
 ```
 
-## 安装
+## 通用安装方式
 
-安装一条技能的方式都一样：**把该技能文件夹整个放到你的 Agent 技能目录下**，并保证路径是 `<技能目录>/<技能名>/SKILL.md`（`SKILL.md` 必须直接在该文件夹内，不能多套一层）。
-
-常见技能目录：
-
-- **Codex**：用户级 `~/.agents/skills/<技能名>/`；项目级 `<项目>/.agents/skills/<技能名>/`
-- **WorkBuddy**：用户级 `~/.workbuddy-ai/skills/<技能名>/`；项目级 `<项目>/.workbuddy-ai/skills/<技能名>/`
-
-### 方式一 · 让 Codex 用 `$skill-installer` 安装（需指明子目录）
-
-把 `SKILL.md 位于 main 分支的 lizi-pbr-skill 子目录` 里的 `lizi-pbr-skill` 换成 `blender-3d-video` 就是安装另一条。
+安装单个 Skill 时，先克隆本合集仓库，再把需要的 Skill 子目录复制到本机 Skill 目录。最终路径必须满足：
 
 ```text
-请用 $skill-installer 从 https://github.com/haizaimoyu/blender-3d-video 安装技能。
-SKILL.md 位于 main 分支的 lizi-pbr-skill 子目录，安装目录请命名为 lizi-pbr-skill。
+<本机 Skill 目录>/<Skill 名称>/SKILL.md
 ```
 
-### 方式二 · 用 Git 手动安装
+常见本机 Skill 目录：
 
-只装一条时，克隆后把需要的子目录复制到技能目录即可（下面以 `lizi-pbr-skill` 为例，换名字即装另一条）。
+- Codex：`~/.agents/skills/<Skill 名称>/`
+- WorkBuddy：`~/.workbuddy-ai/skills/<Skill 名称>/`
+- Antigravity：`~/.gemini/antigravity/skills/<Skill 名称>/`
 
-**Windows PowerShell**
+### Windows PowerShell
+
+以安装 `blender-3d-video` 为例；安装 `lizi-pbr-skill` 时替换目录名即可。
 
 ```powershell
-New-Item -ItemType Directory -Force -Path "$HOME/.agents/skills" | Out-Null
-git clone --depth 1 https://github.com/haizaimoyu/blender-3d-video.git "$HOME/.agents/skills/_skills-repo"
-Move-Item "$HOME/.agents/skills/_skills-repo/lizi-pbr-skill" "$HOME/.agents/skills/lizi-pbr-skill"
-Remove-Item -Recurse -Force "$HOME/.agents/skills/_skills-repo"
+$skillsDir = "$HOME/.agents/skills"
+New-Item -ItemType Directory -Force -Path $skillsDir | Out-Null
+
+$tmp = Join-Path $env:TEMP "skills-repo"
+git clone --depth 1 https://github.com/haizaimoyu/Skills.git $tmp
+
+Copy-Item "$tmp/blender-3d-video" "$skillsDir/blender-3d-video" -Recurse
+Remove-Item -Recurse -Force $tmp
 ```
 
-**macOS 或 Linux**
+### macOS / Linux
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
 tmp=$(mktemp -d)
-git clone --depth 1 https://github.com/haizaimoyu/blender-3d-video.git "$tmp/repo"
-cp -R "$tmp/repo/lizi-pbr-skill" "$HOME/.agents/skills/lizi-pbr-skill"
+
+git clone --depth 1 https://github.com/haizaimoyu/Skills.git "$tmp/repo"
+cp -R "$tmp/repo/blender-3d-video" "$HOME/.agents/skills/blender-3d-video"
+
 rm -rf "$tmp"
 ```
 
-想一次装多条，克隆整个仓库后把所有需要的子目录复制过去即可，例如：
+### 一次安装多个 Skill
 
 ```bash
-git clone --depth 1 https://github.com/haizaimoyu/blender-3d-video.git /tmp/blender-skills
-cp -R /tmp/blender-skills/blender-3d-video ~/.agents/skills/
-cp -R /tmp/blender-skills/lizi-pbr-skill   ~/.agents/skills/
+git clone --depth 1 https://github.com/haizaimoyu/Skills.git /tmp/skills
+cp -R /tmp/skills/blender-3d-video ~/.agents/skills/
+cp -R /tmp/skills/lizi-pbr-skill ~/.agents/skills/
 ```
 
-### 检查安装
+## 安装检查
 
-1. 确认 `<技能目录>/<技能名>/SKILL.md` 存在（在 WorkBuddy 里则是在 `~/.workbuddy-ai/skills/<技能名>/` 下）。
-2. 重开一个 Agent 会话（新技能通常在会话启动时加载），在 Codex 输入 `$` 应能看到 `blender-3d-video`，技能列表里应能看到 `lizi-pbr-skill`。
-3. 手动装完若未出现，先检查目录层级是否多了/少了一层。
+1. 确认 `SKILL.md` 直接位于对应 Skill 目录下，没有多套一层文件夹；
+2. 重启 Agent 会话，使新 Skill 在启动时加载；
+3. 在 Skill 列表或命令输入处查看对应 Skill 名称；
+4. 若未出现，先检查目录层级、本机 Skill 路径和会话是否已重启。
 
-## 各技能详细说明
+## 各 Skill 详细说明
 
-- `blender-3d-video`：[blender-3d-video/README.md](blender-3d-video/README.md)（使用示例、五个确认点、更多用法）
-- `lizi-pbr-skill`：[lizi-pbr-skill/README.md](lizi-pbr-skill/README.md)（能力清单、6 阶段工作流、5 种灯位、CLI / MCP 用法）
+- [blender-3d-video/README.md](blender-3d-video/README.md)：三维场景、运镜预览、分级渲染和局部补渲流程；
+- [lizi-pbr-skill/README.md](lizi-pbr-skill/README.md)：PBR 材质工作流、CLI / Blender MCP 用法、示例配置和素材说明。
 
 ## 授权与署名
 
-- **lizi-pbr-skill**：原作者栗子老师（抖音「是栗子老师呀」），官方免费开源仓库 <https://github.com/Dalizi2026/lizi-pbr-skill>，核心代码与文档采用 `CC BY-NC-SA 4.0`，严禁任何形式倒卖；随包的 Poly Haven HDRI 与贴图沿用上游 `CC0 1.0`。本仓库仅作收录与备份，版权归原作者，使用时请保留署名、协议与非商业限制。
-- **blender-3d-video**：作者 haizaimoyu，说明见 [blender-3d-video/README.md](blender-3d-video/README.md)。
+- **lizi-pbr-skill**：原作者栗子老师（抖音「是栗子老师呀」），官方免费开源仓库 <https://github.com/Dalizi2026/lizi-pbr-skill>；核心代码与文档采用 `CC BY-NC-SA 4.0`，严禁倒卖、剥离署名或在付费课程、付费群中分发。随包 Poly Haven HDRI 与贴图沿用上游 `CC0 1.0`。本仓库仅作收录与备份，版权归原作者。
+- **blender-3d-video**：作者 haizaimoyu，授权说明见该 Skill 目录内的 README。

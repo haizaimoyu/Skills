@@ -1,201 +1,168 @@
-# 🌰 栗子老师的材质 Skill（`lizi-pbr-skill` `v1.3.0`）
+# lizi-pbr-skill
 
-> [!IMPORTANT]
-> **官方免费开源 · 严禁任何形式倒卖（FREE & OPEN-SOURCE · STRICTLY NO RESALE）**  
-> - **作者**：栗子老师（抖音：**是栗子老师呀** | GitHub：[https://github.com/Dalizi2026/](https://github.com/Dalizi2026/)）
-> - **唯一官方免费开源仓库**：[https://github.com/Dalizi2026/lizi-pbr-skill](https://github.com/Dalizi2026/lizi-pbr-skill)
-> - **防骗提醒**：本项目完全免费开源！如果你是在闲鱼、淘宝、小红书、付费网盘或付费群**花钱买到的，请立刻申请退款并向平台举报倒卖商家**！详情见 [LICENSE](./LICENSE)。
+> 返回合集总览：[`../README.md`](../README.md)
 
-**Commercial Photorealistic Multi-Layer PBR Material Engineering, Simple-Prompt Autopilot, Hybrid Photogrammetry Asset Cache, Real-World-Scale Auto-UV, 3D-Space Spatial Tribology Wear, 6-Band Physical Cauchy Dispersion & 4 Specialized Lookdev Studio Rigs for Blender 5.2+ LTS (Cycles).**
+## 这个 Skill 做什么
 
-A 100% standalone, self-contained Antigravity Agent Skill for authoring physically researched, multi-layer Cycles 5.2+ PBR materials via **Blender MCP** or **headless Blender CLI**, complete with:
-- **Simple-Prompt Autopilot Decision Matrix (`v1.3`)**: turn any **1-sentence casual user prompt** into production-locked decisions — automatic natural-language → `wear_tier (0–3)` mapping, automatic product category → `studio_rig` selection, and zero-tweak physical shader defaults across metals, AG glass, dark ABS, Cauchy diamonds, stoneware, textiles, leather, and wood.
-- **Hybrid Asset Architecture (`~73 MB` offline core + on-demand Poly Haven CC0 photogrammetry cache)**:
-  - **Bundled offline (`assets/manifest.json` v1.1.0)**: **4 real Poly Haven CC0 Studio HDRIs** + **25 seamless 2K CC0 universal micro-defect/micro-structure maps** + zero-config `assets/textures/custom/` overrides + 100% procedural Cycles 5.2.1 fallback.
-  - **On-demand photogrammetry (`assets/textures/cache/`, gitignored)**: `scripts/fetch_cc0_assets.py` searches & auto-downloads real 1K/2K/4K CC0 PBR sets (`Diffuse` `sRGB`, `nor_gl` OpenGL `+Y` `Non-Color`, `Rough`, `Displacement` + physical `tile_size_m`) directly from Poly Haven's public API with 24h catalog caching, instant zero-network cache hits, HTTP `Range` resume, and non-destructive `Multiply` tinting in `pbr_builders.py`.
-- **3-Tier Automatic UV & Real-World-Scale UV Solver (`auto_fix_uv_real_world_scale` / `PBR_AutoUV`)**: non-destructive pure-`bmesh`+`numpy` headless solver (`1.0 UV unit = 1.0 real meter`) supporting seamless cylindrical unwrap (`cylinder`), PCA lengthwise rail alignment (`box_pca`), and organic chart projection (`smart`) — plus a **HARD BAN on Voronoi random-rotation anti-tiling on directional fabrics/wood/carbon/brushed metals** AND **mandatory 3D `OBJECT_BOX` sampling on all wear/chip breakup maps (`ALWAYS_3D_OBJECT_BOX_SLOTS`)** so UV-mapped cylinders never suffer vertical UV-seam cuts.
-- **4 Specialized Commercial Lookdev Calibration Rigs (`studio_rig`) + `--enable-caustics`**:
-  - `"metal_darkroom"` (V-gradient softbox strips + 3 negative-fill cards; optional `enable_caustics=True`)
-  - **`"jewelry_caustics"` (`v1.3`)** (`max_bounces=24`, `transmission_bounces=16`, `glossy_bounces=12`, `blur_glossy=0.05`, `sample_clamp_indirect=0.0`, 2 compact `0.032–0.06 m` pinpoint sparkle disk lights over a `Roughness=0.42` satin dark table for true sparkling white & spectral table caustics!)
-  - `"textile_raking"` (`v1.3`: lifted **`34°`** directional raking key + `1:5` shadow fill + back sheen + **`45°` `Calib_Textile_HighMicroRim`** to crisply illuminate ceramic neck collars, weaves & leather)
-  - `"beverage_backlit"` (translucent rear liquid scrim + `1:9` tall vertical rim strips + front-center dark flag)
-  - alongside `"standard"` (`neutral` & `luxury_dark`).
-- **6-Band Energy-Conserving Physical Cauchy Spectral Diamond (`NG_Dispersion_Glass_RGB` `v1.3`)**: 6 Cauchy-spaced `ShaderNodeBsdfGlass` (`MULTI_GGX`) bands (`656 nm` Red → `420 nm` Violet, unity RGB sum `(1,1,1)`, `n_d=2.4175`, `V_d=55.3`, default `dispersion_boost=1.0`) giving every wavelength its own physical Fresnel + Total Internal Reflection critical angle.
-- **12-Point Automated Anti-CG Forensic Guardrails (`v1.3`)**: surgical physical fixes & 6 automated lint sentinels (`DIRECTIONAL_VORONOI_ANTITILE_BANNED` [ERROR], `WEAR_BREAKUP_UV_SEAM_RISK` [ERROR], `WOOD_PROCEDURAL_WAVE_CARTOON`, `DARK_ABS_BUMP_TOO_COARSE`, `DARK_ABS_ALBEDO_WASHED_OUT`, `CERAMIC_UNWARPED_VORONOI_POLKADOTS`, `DIAMOND_DISPERSION_BOOST_HIGH`).
-- **Structural & Ergonomic Spatial Wear-Zone Engine (`wear_zones`)** — backed by real-world tribology (`references/05_wear_tribology_and_spatial_zones.md`), `NG_CAD_Curvature_AO_Mask` (`NODEGROUP_VERSION="1.3"` with `Raw Convex Edge` convexity gating & razor-thin `(4*m*(1-m))^4 * 0.35` primer lip), `audit_scene()` 3D part-adjacency telemetry, Blender 5.2.1 Geometry Nodes `add_wear_proximity_attribute()`, and `NG_Spatial_Hotspot_Mask`.
+`lizi-pbr-skill` v1.3.0 是面向 Blender 5.2+ LTS / Cycles 的商业写实 PBR 材质制作 Skill，支持 Blender MCP 实时交互和无头 CLI 两种方式。它覆盖场景审计、材质 BOM、简单提示词决策、空间磨损分析、商业灯光棚、多层 PBR 构建、自动反 CG 检查、遮罩诊断和交付报告。
 
----
+核心能力包括：
 
-## Core Workflow (`SUB 3A -> SUB 3B -> QA 6A -> V3 Lock -> SUB 3C`)
+- 一句话提示词自动映射磨损等级 `wear_tier` 和灯光棚 `studio_rig`；
+- 真实尺度自动 UV（`PBR_AutoUV`，1.0 UV 单位对应 1.0 米）；
+- 3D 连续空间采样的磨损打散与凸边门控掉漆；
+- 金属、玻璃、钻石、陶瓷、织物、皮革、木材、电子件等材质家族；
+- `metal_darkroom`、`jewelry_caustics`、`textile_raking`、`beverage_backlit` 等商业灯光棚；
+- 6 波段物理 Cauchy 色散钻石材质；
+- 自动物理检查与反 CG lint、Solo 遮罩诊断、四机位校准渲染和交接报告。
 
-```text
-Phase 0: Read-Only Scene, Part-Adjacency, 3-Tier UV & Shading Hygiene Audit
-         (mm-scale blocker, uv_stretch_p90 > 3.5 -> AUTO_UV_METRIC, NURBS custom normals, bevels)
-   ↓
-Phase 1 & 1.5: Structural Material BOM + Simple-Prompt Autopilot + Spatial Wear-Zone Analysis (wear_zones)
-   ↓
-Phase 2: Mandatory Dual-Track Web Research (Physical Optics + 3D Artist Recipes)
-         + On-Demand Poly Haven CC0 Photogrammetry Fetch (assets/textures/cache/)
-   ↓
-[User Gate or Simple-Prompt Autopilot Execution]: Wear Tier (0-3) & Commercial Rig Routing
-   ↓
-Phase 3 (SUB 3A): Non-Destructive Poly Haven HDRI / 4 Specialized Commercial Lookdev Rigs
-                  (standard | metal_darkroom | jewelry_caustics | textile_raking | beverage_backlit)
-   ↓
-Phase 4 (SUB 3B): 3-Tier Multi-Layer Cycles 5.2.1 PBR + PBR_AutoUV + 3D-Space Wear Breakup + 6-Band Cauchy
-   ↓
-Phase 5 (QA 6A -> V3 -> SUB 3C): Automated Physical & Anti-CG Lint + Dual Solo Masks + 4-Cam Renders
-                                 -> Scene Restore + Pack Assets + Lighting Handoff Report
+## 适用场景
+
+- 腕表、相机、钢笔、手机、工业机箱等精密金属产品；
+- 钻石、水晶、宝石戒指和高奢饰品；
+- 亚麻、丝绒、网布、真皮、实木、粗陶等织物与有机材质；
+- 红酒、香槟、香水和透明玻璃饮品瓶；
+- 汽车车漆、电子背板、包装印刷、屏幕和粉末喷涂等商业 Lookdev。
+
+## 运行要求
+
+- **Blender**：5.2.0+ LTS，使用 Cycles；
+- **材质脚本**：使用 Blender 自带 Python，依赖 `bmesh` 和 `numpy`；
+- **素材下载脚本**：标准 Python 3.10+，仅使用标准库，无额外 pip 依赖；
+- 离线核心包含 4 套 Poly Haven CC0 棚拍 HDRI 和 25 张通用微缺陷贴图；其他实扫 PBR 贴图在需要时按需下载到本地缓存目录。
+
+## 从合集仓库安装
+
+### 全局安装
+
+**macOS / Linux（Antigravity 示例路径）**
+
+```bash
+mkdir -p "$HOME/.gemini/antigravity/skills"
+tmp=$(mktemp -d)
+
+git clone --depth 1 https://github.com/haizaimoyu/Skills.git "$tmp/repo"
+cp -R "$tmp/repo/lizi-pbr-skill" "$HOME/.gemini/antigravity/skills/lizi-pbr-skill"
+
+rm -rf "$tmp"
 ```
 
----
+**Windows**
 
-## Installation
+```powershell
+$skillsDir = "$env:USERPROFILE\.gemini\antigravity\skills"
+New-Item -ItemType Directory -Force -Path $skillsDir | Out-Null
 
-### Option A — Workspace-Scoped (Recommended for Project Repos)
-Copy or clone this folder into your workspace's `.agents/skills/` directory:
-
-```text
-<your-workspace>/
-└── .agents/
-    └── skills/
-        └── lizi-pbr-skill/
-            ├── SKILL.md
-            ├── LICENSE
-            ├── assets/
-            ├── examples/
-            ├── references/
-            └── scripts/
+$tmp = Join-Path $env:TEMP "skills-repo"
+git clone --depth 1 https://github.com/haizaimoyu/Skills.git $tmp
+Copy-Item "$tmp/lizi-pbr-skill" "$skillsDir/lizi-pbr-skill" -Recurse
+Remove-Item -Recurse -Force $tmp
 ```
 
-### Option B — Global User Installation (Available Across All Projects)
-Copy `lizi-pbr-skill/` into your global Antigravity skills folder:
+### 项目级安装
 
-- **macOS / Linux**: `~/.gemini/antigravity/skills/lizi-pbr-skill/`
-- **Windows**: `%USERPROFILE%\.gemini\antigravity\skills\lizi-pbr-skill\`
+```text
+<项目目录>/.agents/skills/lizi-pbr-skill/
+```
 
-Verify all 29 bundled CC0 offline assets at any time using Python's standard library (zero pip dependencies):
+### 安装检查
+
+1. 确认 `lizi-pbr-skill/SKILL.md` 存在；
+2. 重启 Agent 会话；
+3. 在 Skill 列表中查找 `lizi-pbr-skill`；
+4. 在 Skill 目录运行素材校验：
 
 ```bash
 python scripts/fetch_cc0_assets.py --verify
 ```
 
----
-
-## Directory Overview
+## 目录结构
 
 ```text
 lizi-pbr-skill/
-├── .gitignore                                    # Excludes __pycache__/, *.blend1, assets/textures/cache/* (keeps cache/README.md)
-├── LICENSE                                       # CC BY-NC-SA 4.0 (Strictly Non-Commercial / No Resale) + upstream CC0 asset notice
-├── SKILL.md                                      # 栗子老师的材质 Skill v1.3.0 entry point, Simple-Prompt Autopilot, 6-phase SOP & 12 Anti-CG Guardrails
-├── README.md                                     # This guide
+├── SKILL.md                     # Skill 入口、决策矩阵、SOP 和检查规则
+├── README.md                    # 本说明文件
+├── LICENSE                      # CC BY-NC-SA 4.0 与上游 CC0 素材说明
 ├── assets/
-│   ├── manifest.json                             # Offline v1.1.0 registry (4 CC0 Studio HDRIs + 25 universal micro-defect slots)
-│   ├── hdri/                                     # 4 bundled 2K Poly Haven CC0 Studio HDRIs (~21 MB total, works offline)
-│   │   ├── neutral_softbox_studio_small_09_2k.exr
-│   │   ├── high_contrast_strip_monochrome_studio_04_2k.hdr
-│   │   ├── soft_wrap_studio_small_08_2k.exr
-│   │   └── commercial_beauty_wooden_studio_19_2k.hdr
+│   ├── manifest.json            # 离线 HDRI 与微缺陷贴图清单
+│   ├── hdri/                    # 4 套离线 Poly Haven CC0 棚拍 HDRI
 │   └── textures/
-│       ├── imperfections/                        # 25 seamless 2K Non-Color CC0 universal wear/micro-detail PNGs (~52 MB, offline)
-│       ├── cache/                                # Gitignored local on-demand Poly Haven CC0 photogrammetry PBR cache
-│       │   └── README.md                         # Tracked cache usage & layout documentation
-│       └── custom/                               # Drop your own 4K/8K textures here for highest-priority auto-override
-│           └── README.md
-├── references/                                   # Progressive-disclosure technical manuals
-│   ├── 01_cycles_52_api_and_pitfalls.md          # Blender 5.2.1 sockets, IDs, 3-Tier UV matrix, caustics & automated lint sentinels
-│   ├── 02_physical_optical_database.md           # Hybrid photogrammetry, 6-band Cauchy dispersion, n/k, F82, Ra->r & micro-scales
-│   ├── 03_cycles_shader_patterns_and_mask_algebra.md  # Cycles 5.2.1 commercial shader patterns & mask algebra
-│   ├── 04_commercial_material_recipes.md         # 12 commercial families, 12 Anti-CG forensic recipes & 8-class defect stacks (v1.3)
-│   └── 05_wear_tribology_and_spatial_zones.md    # Real-world tribology, 3D wear breakup, convexity gating & 9-archetype atlas (v1.3)
-├── scripts/                                      # Dual-mode (Blender MCP + Headless CLI) Python modules
-│   ├── __init__.py                               # Exports auto_fix_uv_real_world_scale, resolve_polyhaven_pbr_set, etc.
-│   ├── pbr_core.py                               # Cycles 5.2.1 primitives, PBR_AutoUV metric UV solver, Poly Haven resolver, GeoNodes proximity, GpuCyclesMutex
-│   ├── pbr_scene_audit.py                        # Phase 0 scene/scale/UV-stretch(>3.5)/custom-normal/part-adjacency audit
-│   ├── pbr_calib_studio.py                       # Phase 3 SUB 3A HDRI studio + 4 specialized commercial lookdev rigs (incl. jewelry_caustics & 34° textile_raking)
-│   ├── pbr_nodegroups.py                         # 11 reusable Cycles 5.2.1 ShaderNodeGroups (v1.3: Raw Convex Edge, thin primer lip, 6-band Cauchy diamond)
-│   ├── pbr_builders.py                           # Parameterized 3-tier builders for 12 families (v1.3: 3D wear breakup, acid-etched AG glass, clean dark ABS, crisp stoneware)
-│   ├── pbr_lint_and_solo.py                      # Physical + 6 automated Anti-CG lint rules, DoF-safe Solo mask, 4-cam suite & SUB 3C handoff
-│   └── fetch_cc0_assets.py                       # Stdlib Poly Haven CC0 on-demand PBR searcher/fetcher, HDRI downloader & verifier
-└── examples/                                     # Ready-to-run material_spec.json reference examples
-    ├── spec_automotive_obsidian.json             # Flagship sports car (Metallic Flake, Carbon, Tire, Headlight, Weathered Ti)
-    ├── spec_horology_titanium_watch.json         # Mechanical watch (Grade-5 Ti n/k, 2.2mm Perlage, Sunburst, Sapphire AR, Leather)
-    └── spec_cosmetic_glass_bottle.json           # Cosmetic/perfume bottle (Frosted Glass, Amber Liquid, Rose Gold, Foil Label, Cream SSS)
+│       ├── imperfections/        # 25 张通用微缺陷 / 微结构贴图
+│       ├── cache/               # 按需下载的实扫 PBR 缓存（Git 忽略）
+│       └── custom/              # 用户自定义贴图覆盖目录
+├── examples/                    # material_spec.json 示例
+├── references/                  # Cycles API、光学、着色模式、材质配方、磨损参考
+└── scripts/                     # 审计、灯光棚、材质构建、lint、遮罩和素材脚本
 ```
 
----
+## 标准工作流
 
-## What's New in Skill `v1.3.0`
+```text
+Phase 0   场景只读体检：尺度、零件邻接、UV 拉伸、着色卫生审计
+Phase 1   材质 BOM、磨损等级、灯光棚和材质家族决策
+Phase 1.5 空间磨损区分析，避免全模型均匀撒划痕或噪点
+Phase 2   物理光学与艺术家配方调研；按需获取 Poly Haven CC0 实扫贴图
+Phase 3   激活 HDRI 或商业专精校准灯光棚
+Phase 4   构建多层 PBR、自动 UV、3D 磨损打散和色散材质
+Phase 5   自动 lint、Solo 遮罩、四机位渲染、场景恢复与交接报告
+```
 
-1. **Simple-Prompt Autopilot Decision Matrix (`SKILL.md`)**: Maps casual 1-sentence prompts directly to `wear_tier (0–3)`, `studio_rig`, and production-grade physical defaults.
-2. **Zero UV-Seam Cuts & Zero Flat-Wall Paint Blobs**: `ALWAYS_3D_OBJECT_BOX_SLOTS = ("edge_wear_grunge", "impact_chips_dents", "chip_breakup")` always sample in continuous 3D `OBJECT_BOX` (enforced by `WEAR_BREAKUP_UV_SEAM_RISK` ERROR), and `wear_zones` with `effect="edge_chip_metal"` automatically gate via `NG_CAD_Curvature_AO_Mask`'s new `Raw Convex Edge` output (`NODEGROUP_VERSION="1.3"`).
-3. **Macro-Resolved Acid-Etched AG Glass**: `frosted_ag_glass` locks crisp crystalline micro-grain (`etch_scale=4200`, `flake_scale=6800`, `flake_strength=0.115`, `Roughness=0.25±0.025`, `Metallic=0.34`, `Coat 0.40 @ 0.16`) while clamping flagship `smudge_strength` to `0.0` (Tier 0) / `<= 0.025` (Tier 1).
-4. **Authentic Dark ABS Scratches & Clean Thin Chip Lip**: Eliminates bright-grey stamped rice-grain streaks (`0.0` diffuse whitening on dark ABS & Tier 0–2; sparse edge-gated grazing roughness drop `-0.10..-0.16` + `8–20 µm` grooves) and tightens `Chip Primer Border` (`0.485..0.515` cliff + `(4*m*(1-m))^4 * 0.35`, `0.82`/`0.72` multiplier — zero wide charcoal soot bands!).
-5. **6-Band Physical Cauchy Diamond + `jewelry_caustics` Rig**: `NG_Dispersion_Glass_RGB` uses 6 unity-sum `ShaderNodeBsdfGlass` (`MULTI_GGX`) wavelength bands (`656–420 nm`, `n_d=2.4175`, `V_d=55.3`, default `dispersion_boost=1.0`, linter warning `DIAMOND_DISPERSION_BOOST_HIGH` if `> 1.35`) paired with `studio_rig="jewelry_caustics"` (`blur_glossy=0.05`, `sample_clamp_indirect=0.0`, pinpoint sparkle keys over satin `Roughness=0.42` table).
-6. **Crisp Sandy Raw-Clay Stoneware + Lifted `34°` Raking Rig**: `_build_wabi_sabi_stoneware_nodes` always layers 2-octave `0.15–0.55 mm` sandy clay tooth (`2000`/`5400`, `0.00028 m`, `strength=0.75–0.82`) + warm Shigaraki kiln mottling + warped/clustered flecks, paired with `textile_raking`'s lifted **`34°`** key + new **`45°`** `Calib_Textile_HighMicroRim`.
+完整参数规则、材质家族字段和红线说明见 [`SKILL.md`](SKILL.md) 与 [`references/`](references/)。
 
----
+## CLI 常用命令
 
-## Specialized Commercial Lookdev Calibration Rigs (`SUB 3A` `studio_rig`)
+以下命令在 `lizi-pbr-skill` 目录或指定 `scripts/` 路径下运行。
 
-`pbr_calib_studio.activate_calib_studio(..., studio_rig="standard"|"metal_darkroom"|"jewelry_caustics"|"textile_raking"|"beverage_backlit", enable_caustics=False)` ships 5 lookdev modes built strictly for Blender 5.2.1 (`AgX`, bounded shadow-only HDRI contrast + `<30.0` soft highlight shoulder, zero `.use_nodes` access, 8-corner 4-camera suite, 1-click `restore_original_scene()`):
+### 场景审计
 
-| `studio_rig` | Lighting Architecture | Ideal Subject Archetypes |
-|---|---|---|
-| **`standard`** *(default)* | Unobstructed Poly Haven HDRI (`neutral` floor `0.10`/bg `0.07`, or `luxury_dark` floor `0.018`/bg `0.018`) + optional `add_commercial_key_rim` | General color-accurate calibration & minimalist industrial design |
-| **`metal_darkroom`** | `0.18×` ambient HDRI (`contrast=1.45`) + **2 V-Gradient Strip Area Lights** + overhead hairline strip + 3 matte-black negative-fill cards (optional `enable_caustics=True`) | Watches, fountain pens, smartphones, cameras, drill presses, field radios, PC chassis |
-| **`jewelry_caustics`** *(v1.3)* | `max_bounces=24`, `transmission=16`, `glossy=12`, **`blur_glossy=0.05`, `sample_clamp_indirect=0.0`** + **2 pinpoint `0.032–0.06 m` sparkle disk lights** (`28°–32°` spread) + V-grad fill + 2 dark cards over **`Roughness=0.42` satin dark table** | Diamonds, high-dispersion crystal prisms, luxury gemstone rings & necklaces |
-| **`textile_raking`** *(v1.3)* | `0.35×` ambient HDRI (`contrast=1.18`) + **lifted `34°` raking key softbox** (`spread=60°`) + `1:5` cool-neutral shadow fill + back sheen + **`45°` `Calib_Textile_HighMicroRim`** | Woven linen, velvet, acoustic mesh, full-grain leather, walnut wood, raw stoneware |
-| **`beverage_backlit`** | `0.16×` ambient HDRI (`contrast=1.35`, auto `optics_glass`) + **narrow backlit rear translucent scrim** + **2 tall `1:9` vertical rim strips** + **front-center matte-black dark flag** | Wine, champagne, spirits & luxury glass perfume bottles (ZERO center glare blowout!) |
-
----
-
-## Quickstart (CLI & Blender MCP)
-
-### Interactive Mode (Blender MCP — Simple-Prompt Autopilot!)
-Open any clay `.blend` scene with Blender MCP connected and just prompt naturally in one sentence, e.g.:
-> *"帮我给这台复古旁轴相机做写实商业材质，稍微带一点日常使用痕迹，出高清渲染图看看。"*
-
-The Skill's **Simple-Prompt Autopilot** automatically runs Phase 0 audit → maps `"日常使用痕迹"` to `wear_tier=2` → selects `studio_rig="metal_darkroom"` → researches optics & fetches any needed Poly Haven CC0 photogrammetry maps → builds 3D-space convexity-gated shaders → passes all automated Anti-CG lint & Solo mask checks → renders calibrated lookdev stills!
-
-### Headless CLI Mode (Blender 5.2+)
 ```bash
-# 1. Phase 0: Audit scene scale, part adjacency, UV stretch (>3.5), custom normals & shading hygiene
 blender --background hero.blend --python scripts/pbr_scene_audit.py -- --output specs/material_scene_audit.json
+```
 
-# 2. Phase 2: Search & auto-fetch real Poly Haven CC0 photogrammetry base sets into gitignored assets/textures/cache/
+### 按需获取 CC0 贴图
+
+```bash
 python scripts/fetch_cc0_assets.py --search "walnut wood"
 python scripts/fetch_cc0_assets.py --fetch-pbr smoked_walnut_veneer --res 2k
-
-# 3. Phase 3 (SUB 3A): Activate specialized commercial calibration studio rig (pass --save-blend to persist!)
-blender --background hero.blend --python scripts/pbr_calib_studio.py -- activate --preset neutral_softbox --studio-mood luxury_dark --studio-rig metal_darkroom --save-blend hero_calib.blend
-blender --background hero.blend --python scripts/pbr_calib_studio.py -- activate --preset high_contrast_strip --studio-mood luxury_dark --studio-rig jewelry_caustics --save-blend hero_calib.blend
-blender --background hero.blend --python scripts/pbr_calib_studio.py -- activate --preset soft_wrap --studio-rig textile_raking --save-blend hero_calib.blend
-blender --background hero.blend --python scripts/pbr_calib_studio.py -- activate --preset high_contrast_strip --studio-mood luxury_dark --studio-rig beverage_backlit --save-blend hero_calib.blend
-
-# 4. Phase 4 (SUB 3B): Build materials from a material_spec.json (with optional global wear-tier override)
-blender --background hero_calib.blend --python scripts/pbr_builders.py -- --spec examples/spec_horology_titanium_watch.json --wear-tier 2 --save-blend hero_lookdev.blend
-
-# 5. Phase 5: Automated physical + Anti-CG linter, Dual Solo masks, 4-cam renders & SUB 3C handoff
-blender --background hero_lookdev.blend --python scripts/pbr_lint_and_solo.py -- lint
-blender --background hero_lookdev.blend --python scripts/pbr_lint_and_solo.py -- solo --material M_Chassis_PowderCoat_Olive --mask "Convex Wear Mask" --output renders/solo_convex.png
-blender --background hero_lookdev.blend --python scripts/pbr_lint_and_solo.py -- solo --material M_Chassis_PowderCoat_Olive --mask "Wear_Zones_Mask" --output renders/solo_zones.png
-blender --background hero_lookdev.blend --python scripts/pbr_lint_and_solo.py -- calib --output renders/calib_suite --samples 64
-blender --background hero_lookdev.blend --python scripts/pbr_lint_and_solo.py -- handoff --spec examples/spec_horology_titanium_watch.json --output specs/material_handoff.md
-
-# 6. V3 Lock: Restore scene, save clean .blend, pack assets, and run strict packed lint (--check-packed)
-blender --background hero_lookdev.blend --python scripts/pbr_calib_studio.py -- restore --save-blend hero_v3_clean.blend
-blender --background hero_v3_clean.blend --python scripts/pbr_lint_and_solo.py -- lint --check-packed
 ```
 
----
+### 激活灯光棚
 
-## Requirements & License
+```bash
+blender --background hero.blend --python scripts/pbr_calib_studio.py -- activate \
+  --preset neutral_softbox --studio-mood luxury_dark \
+  --studio-rig metal_darkroom --save-blend hero_calib.blend
+```
 
-- **Blender**: `5.2.0+ LTS` with Cycles (`OPTIX` / `CUDA` / `CPU`). Built strictly for Blender 5.2+ APIs (zero deprecated `.use_nodes`, zero removed `ShaderNodeBsdfGlossy`, zero Cycles-broken `ShaderNodeShaderToRGB`).
-- **Python**: Blender's bundled Python (with `bmesh` + `numpy`) for all shader & Auto-UV scripts; standard Python 3.10+ (stdlib only) for `scripts/fetch_cc0_assets.py`.
-- **Skill Original Code, Docs & Workflow License (`CC BY-NC-SA 4.0` — Strictly Non-Commercial / No Resale)**:
-  - Authored and freely open-sourced by **栗子老师（抖音：`是栗子老师呀`）** at **[https://github.com/Dalizi2026/lizi-pbr-skill](https://github.com/Dalizi2026/lizi-pbr-skill)**.
-  - Free for personal learning, research, and attributed non-commercial sharing. **Strictly prohibited from paid resale, repackaging, stripping attribution, or distribution in paid groups/courses.** See [LICENSE](./LICENSE).
-- **Upstream Public-Domain Assets (`CC0 1.0 Universal`)**: All 4 bundled Poly Haven studio HDRIs (`assets/hdri/`), 25 bundled universal CC0 micro-defect maps (`assets/textures/imperfections/`), and on-demand cached Poly Haven photogrammetry sets (`assets/textures/cache/`) remain under their upstream **CC0 1.0 Universal** license.
+### 按材质配置构建材质
+
+```bash
+blender --background hero_calib.blend --python scripts/pbr_builders.py -- \
+  --spec examples/spec_horology_titanium_watch.json --wear-tier 2 --save-blend hero_lookdev.blend
+```
+
+### 检查、遮罩诊断与交接
+
+```bash
+blender --background hero_lookdev.blend --python scripts/pbr_lint_and_solo.py -- lint
+blender --background hero_lookdev.blend --python scripts/pbr_lint_and_solo.py -- solo \
+  --material M_Chassis_PowderCoat_Olive --mask "Convex Wear Mask" --output renders/solo_convex.png
+blender --background hero_lookdev.blend --python scripts/pbr_lint_and_solo.py -- calib \
+  --output renders/calib_suite --samples 64
+blender --background hero_lookdev.blend --python scripts/pbr_lint_and_solo.py -- handoff \
+  --spec examples/spec_horology_titanium_watch.json --output specs/material_handoff.md
+```
+
+## 示例配置
+
+- [`examples/spec_automotive_obsidian.json`](examples/spec_automotive_obsidian.json)：跑车车漆、碳纤、轮胎、车灯和旧化钛金属；
+- [`examples/spec_horology_titanium_watch.json`](examples/spec_horology_titanium_watch.json)：Grade-5 钛金属腕表、玑镂纹、太阳纹、蓝宝石 AR 和皮革；
+- [`examples/spec_cosmetic_glass_bottle.json`](examples/spec_cosmetic_glass_bottle.json)：磨砂玻璃、琥珀液体、玫瑰金、烫金标签和乳霜次表面散射。
+
+## 授权与署名
+
+- 原作者：栗子老师（抖音「是栗子老师呀」）；
+- 官方免费开源仓库：<https://github.com/Dalizi2026/lizi-pbr-skill>；
+- 核心代码、文档和工作流采用 `CC BY-NC-SA 4.0`，仅限个人学习、研究和署名的非商业分享；严禁付费倒卖、剥离署名、打包进付费课程或付费群分发；
+- 随包 Poly Haven HDRI、微缺陷贴图和按需缓存的实扫素材沿用上游 `CC0 1.0 Universal`；
+- 本仓库仅作收录与备份，版权归原作者及上游素材权利人所有。
